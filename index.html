@@ -560,16 +560,16 @@ function lerTreino(tx){const out=[],no=[];for(const l0 of tx.split(/\n|;/)){cons
 /* cruzar o plano com a curva: duração prevista de cada tarefa (saídas ou ritmo da zona) e, com isso, os cortes que melhor encaixam nas subidas e descidas da FC */
 const PC={A0:108,A1:98,A2:88,A3:95,MPL:600,PL:600,TL:700,Vel:300},FM={A0:.65,A1:.73,A2:.83,A3:.89,MPL:.78,PL:.78,TL:.78,Vel:.72};
 function durT(t){const m=sm(t.zn),mix=(o,f)=>{let a=0;for(const i in o)a+=f(i.replace(/^(A[23])[bma]$/,'$1'))*o[i];return a/(sm(o)||1)},z=mix(t.zn,i=>PC[i]||100)+mix(t.tp||{},i=>({Pernas:18,Drills:25,Scullings:35}[i]||0)),hr=mix(t.zn,i=>FM[i]||.75)-mix(t.tp||{},i=>i=='Pernas'?.04:0),L=/MPL|PL|TL|Vel/.test(Object.keys(t.zn)),v=L||zoneOf(t)=='A0'?.25:1;
- if(t.e)return{s:t.e*60,w:.12,hr,v};
+ if(t.e)return{s:t.e*60,w:.06,hr,v};
  const d=t.d.toLowerCase().replace(/[×*]/g,'x').replace(/[’´]/g,"'").replace(/[”“]|''/g,'"'),T=[...d.matchAll(/(\d+)\s*['’:]\s*(\d{1,2})?|(\d+)\s*"/g)].map(q=>q[3]?+q[3]:q[1]*60+ +(q[2]||0)).filter(q=>q>=20),n=d.match(/(\d+)\s*x\s*(\d+)/g)||[];
- if(T.length&&!/\(\s*\d+[^)]*\+/.test(d)){const md=T.reduce((a,b)=>a+b,0)/T.length;if(n.length==1){const[r,x]=n[0].split('x').map(Number),p=md/x*100;if(p>=55&&p<=700&&r*x<=m)return{s:r*md+(m-r*x)*z/100,w:.12,hr,v}}else if(!n.length&&md/m*100>=55&&md/m*100<=260)return{s:md,w:.12,hr,v}}
- return{s:m*z/100,w:L?.5:.2,hr,v}}
+ if(T.length&&!/\(\s*\d+[^)]*\+/.test(d)){const md=T.reduce((a,b)=>a+b,0)/T.length;if(n.length==1){const[r,x]=n[0].split('x').map(Number),p=md/x*100;if(p>=55&&p<=700&&r*x<=m)return{s:r*md+(m-r*x)*z/100,w:.06,hr,v}}else if(!n.length&&md/m*100>=55&&md/m*100<=260)return{s:md,w:.06,hr,v}}
+ return{s:m*z/100,w:L?.5:.15,hr,v}}
 function acerta(v0,T,mx){const I=T.map((t,i)=>i).filter(i=>!T[i].x&&sm(T[i].zn)),K=I.length,n=v0.length;if(!K||n<30)return{};
  const v=v0.slice();for(let i=0;i<n;i++)if(v[i]==null)v[i]=v[i-1]??v0.find(q=>q!=null);
  const D=I.map(i=>durT(T[i])),tot=D.reduce((a,d)=>a+d.s/10,0);let fl=1;if(tot>n*.97)fl=n*.97/tot;
  const s1=[0],s2=[0];for(let i=0;i<n;i++){s1.push(s1[i]+v[i]);s2.push(s2[i]+v[i]*v[i])}
  const at=i=>v[Math.max(0,Math.min(n-1,i))],mn=(a,b)=>{let r=1e9;for(let i=a;i<=b;i++)r=Math.min(r,at(i));return r},mxx=(a,b)=>{let r=0;for(let i=a;i<=b;i++)r=Math.max(r,at(i));return r};
- const P={W:.0016,g:.10,up:.02,b:.05,lv:6,du:1.5,i:.12,f:.05};
+ const P={W:.0008,g:.10,up:.02,b:.05,lv:6,du:2.5,i:.12,f:.05};
  /* arranque: a FC sobe a seguir; fim: a FC cai a seguir */
  const ST0=Array.from({length:n+1},(_,i)=>-P.b*Math.min(35,Math.max(0,mxx(i+1,i+7)-at(i)))),EN=Array.from({length:n+1},(_,i)=>-P.b*Math.min(35,Math.max(0,mxx(i-4,i-1)-mn(i,i+7))));
  const G=[0];for(let i=0;i<n;i++)G.push(G[i]+P.g+P.up*Math.max(0,at(i+1)-at(i-1)));
